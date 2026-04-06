@@ -8,6 +8,7 @@ package com.bobocode;
  */
 public class LinkedList<T> implements List<T> {
 
+    private Node<T> head;
     /**
      * This method creates a list of provided elements
      *
@@ -16,7 +17,14 @@ public class LinkedList<T> implements List<T> {
      * @return a new list of elements the were passed as method parameters
      */
     public static <T> List<T> of(T... elements) {
-        throw new UnsupportedOperationException("This method is not implemented yet"); // todo: implement this method
+        LinkedList<T> list = new LinkedList<>();
+
+        if (elements != null) {
+            for (T element : elements) {
+                list.add(element);
+            }
+        }
+        return list;
     }
 
     /**
@@ -26,7 +34,18 @@ public class LinkedList<T> implements List<T> {
      */
     @Override
     public void add(T element) {
-        throw new UnsupportedOperationException("This method is not implemented yet"); // todo: implement this method
+        Node<T> newNode = new Node<>(element);
+
+        if (head == null) {
+            head = newNode;
+        } else {
+            Node<T> current = head;
+
+            while (current.next != null) {
+                current = current.next;
+            }
+            current.next = newNode;
+        }
     }
 
     /**
@@ -38,7 +57,25 @@ public class LinkedList<T> implements List<T> {
      */
     @Override
     public void add(int index, T element) {
-        throw new UnsupportedOperationException("This method is not implemented yet"); // todo: implement this method
+        if (index < 0) throw new IndexOutOfBoundsException();
+        Node<T> newNode = new Node<>(element);
+
+        if (index == 0) {
+            newNode.next = head;
+            head = newNode;
+            return;
+        }
+        Node<T> current = head;
+        int counter = 0;
+
+        while (current != null && counter < index - 1) {
+            current = current.next;
+            counter++;
+        }
+        if (current == null) throw new IndexOutOfBoundsException();
+
+        newNode.next = current.next;
+        current.next = newNode;
     }
 
     /**
@@ -50,7 +87,18 @@ public class LinkedList<T> implements List<T> {
      */
     @Override
     public void set(int index, T element) {
-        throw new UnsupportedOperationException("This method is not implemented yet"); // todo: implement this method
+        if (index < 0) throw new IndexOutOfBoundsException();
+
+        Node<T> current = head;
+        int counter = 0;
+
+        while (current != null && counter < index) {
+            current = current.next;
+            counter++;
+        }
+        if (current == null) throw new IndexOutOfBoundsException();
+        current.element = element;
+
     }
 
     /**
@@ -62,7 +110,16 @@ public class LinkedList<T> implements List<T> {
      */
     @Override
     public T get(int index) {
-        throw new UnsupportedOperationException("This method is not implemented yet"); // todo: implement this method
+        if (index < 0) throw new IndexOutOfBoundsException();
+        Node<T> current = head;
+        int counter = 0;
+
+        while (current != null && counter < index) {
+            current = current.next;
+            counter++;
+        }
+        if (current == null) throw new IndexOutOfBoundsException();
+        return current.element;
     }
 
     /**
@@ -73,7 +130,21 @@ public class LinkedList<T> implements List<T> {
      */
     @Override
     public void remove(int index) {
-        throw new UnsupportedOperationException("This method is not implemented yet"); // todo: implement this method
+        if (index < 0) throw new IndexOutOfBoundsException();
+        if (head == null) throw new IndexOutOfBoundsException();
+        if (index == 0) {
+            head = head.next;
+            return;
+        }
+        Node<T> current = head;
+        int counter = 0;
+
+        while (current != null && counter < index - 1) {
+            current = current.next;
+            counter++;
+        }
+        if (current == null || current.next == null) throw new IndexOutOfBoundsException();
+        current.next = current.next.next;
     }
 
 
@@ -84,7 +155,13 @@ public class LinkedList<T> implements List<T> {
      */
     @Override
     public boolean contains(T element) {
-        throw new UnsupportedOperationException("This method is not implemented yet"); // todo: implement this method
+        Node<T> current = head;
+        while (current != null) {
+            if (element == null && current.element == null) return true;
+            else if (element != null && element.equals(current.element)) return true;
+            current = current.next;
+        }
+        return false;
     }
 
     /**
@@ -94,7 +171,7 @@ public class LinkedList<T> implements List<T> {
      */
     @Override
     public boolean isEmpty() {
-        throw new UnsupportedOperationException("This method is not implemented yet"); // todo: implement this method
+        return head == null;
     }
 
     /**
@@ -104,7 +181,14 @@ public class LinkedList<T> implements List<T> {
      */
     @Override
     public int size() {
-        throw new UnsupportedOperationException("This method is not implemented yet"); // todo: implement this method
+        int size = 0;
+        Node<T> current = head;
+
+        while (current != null) {
+            current = current.next;
+            size++;
+        }
+        return size;
     }
 
     /**
@@ -112,6 +196,14 @@ public class LinkedList<T> implements List<T> {
      */
     @Override
     public void clear() {
-        throw new UnsupportedOperationException("This method is not implemented yet"); // todo: implement this method
+        head = null;
+    }
+    static class Node<T> {
+        T element;
+        Node<T> next;
+
+        public Node(T element) {
+            this.element = element;
+        }
     }
 }
